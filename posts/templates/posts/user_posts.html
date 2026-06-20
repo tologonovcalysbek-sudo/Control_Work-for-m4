@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Мои публикации</title>
+</head>
+<body>
+    <h2>Ваши публикации, {{ request.user.username }}</h2>
+    <a href="{% url 'post_list' %}">&larr; На главную</a> | <a href="{% url 'post_create' %}">+ Новый пост</a>
+    <hr>
+
+    {% for post in posts %}
+        <div style="margin-bottom: 20px; padding: 10px; border: 1px solid #ddd;">
+            <h3><a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a></h3>
+            <p>Дата создания: {{ post.created_at }}</p>
+            
+            <a href="{% url 'post_edit' post.pk %}"><button>Редактировать</button></a>
+            <a href="{% url 'post_delete' post.pk %}"><button style="color: red;">Удалить</button></a>
+        </div>
+    {% empty %}
+        <p>Вы ещё ничего не опубликовали.</p>
+    {% endfor %}
+</body>
+</html>

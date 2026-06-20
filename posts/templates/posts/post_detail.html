@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ post.title }}</title>
+</head>
+<body>
+    <a href="{% url 'post_list' %}">&larr; Назад к списку</a>
+    <hr>
+    
+    <h1>{{ post.title }}</h1>
+    <p>Опубликовал: <strong>{{ post.user.username }}</strong> | Дата: {{ post.created_at }}</p>
+    
+    {% if post.image %}
+        <img src="{{ post.image.url }}" alt="{{ post.title }}" style="max-width: 500px; display:block; margin-bottom:20px;">
+    {% endif %}
+    
+    <p style="font-size: 16px; line-height: 1.6;">{{ post.content }}</p>
+
+    <hr>
+    <h3>Комментарии ({{ post.comments.count }})</h3>
+
+    {% for comment in post.comments.all %}
+        <div style="background: #f4f4f4; padding: 10px; margin-bottom: 10px; border-radius: 5px;">
+            <p><strong>{{ comment.user.username }}</strong> ({{ comment.created_at }}):</p>
+            <p>{{ comment.text }}</p>
+        </div>
+    {% empty %}
+        <p>Комментариев пока нет. Будьте первым!</p>
+    {% endfor %}
+
+    <br>
+    {% if request.user.is_authenticated %}
+        <h4>Оставить комментарий:</h4>
+        <form method="POST" action="{% url 'add_comment' post.pk %}">
+            {% csrf_csrf_token %}
+            {{ comment_form.as_p }}
+            <button type="submit">Отправить</button>
+        </form>
+    {% else %}
+        <p><a href="/admin/login/">Войдите в аккаунт</a>, чтобы оставлять комментарии.</p>
+    {% endif %}
+</body>
+</html>
